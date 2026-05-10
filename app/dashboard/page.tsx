@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Beaker, Plus, Trash2, ExternalLink } from 'lucide-react'
+import { Beaker, Plus, Trash2, ExternalLink, LogOut, Clock, Target } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
 
@@ -72,106 +72,120 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50">
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 py-6 flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <div className="bg-blue-600 p-2 rounded-lg">
-              <Beaker className="text-white" size={24} />
+    <div className="min-h-screen bg-gradient-to-br from-background via-background to-primary/5">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full bg-background/80 backdrop-blur-md border-b border-border z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+          <Link href="/dashboard" className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+              <Beaker className="w-5 h-5 text-white" />
             </div>
-            <h1 className="text-3xl font-bold text-gray-900">DrugLab AI</h1>
-          </div>
-          <button
+            <span className="font-bold text-xl bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              DrugLab AI
+            </span>
+          </Link>
+          <Button
+            variant="ghost"
             onClick={handleLogout}
-            className="text-gray-600 hover:text-gray-900 font-medium"
+            className="gap-2"
           >
-            Logout
-          </button>
+            <LogOut className="w-4 h-4" />
+            Sign Out
+          </Button>
         </div>
-      </header>
+      </nav>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 py-12">
+      <main className="pt-20 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         {/* Welcome Section */}
         <div className="mb-12">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Welcome to DrugLab AI</h2>
-          <p className="text-gray-600">
+          <h1 className="text-4xl font-bold text-foreground mb-3">Welcome back</h1>
+          <p className="text-lg text-foreground/70">
             Run AI-powered drug discovery simulations and discover novel candidates for your target diseases.
           </p>
         </div>
 
         {/* New Simulation Button */}
         <Link href="/simulator" className="mb-8 inline-block">
-          <Button size="lg" className="bg-blue-600 hover:bg-blue-700">
-            <Plus className="mr-2" size={20} />
+          <Button size="lg" className="bg-gradient-to-r from-primary to-accent hover:opacity-90">
+            <Plus className="mr-2 w-5 h-5" />
             Start New Simulation
           </Button>
         </Link>
 
         {/* Simulations List */}
         <div>
-          <h3 className="text-xl font-bold text-gray-900 mb-6">Your Simulations</h3>
+          <h2 className="text-2xl font-bold text-foreground mb-6">Your Simulations</h2>
           
           {loading ? (
-            <div className="text-center text-gray-500">Loading...</div>
+            <div className="text-center py-12">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary/10 mb-4">
+                <Beaker className="w-6 h-6 text-primary animate-pulse" />
+              </div>
+              <p className="text-foreground/60">Loading simulations...</p>
+            </div>
           ) : simulations.length === 0 ? (
-            <Card className="p-12 text-center">
-              <Beaker className="mx-auto mb-4 text-gray-400" size={48} />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">No simulations yet</h3>
-              <p className="text-gray-600 mb-6">
-                Start your first drug discovery simulation to discover novel compounds.
+            <div className="rounded-xl border border-border bg-card p-12 text-center">
+              <div className="w-16 h-16 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-6">
+                <Beaker className="w-8 h-8 text-primary" />
+              </div>
+              <h3 className="text-xl font-semibold text-foreground mb-3">No simulations yet</h3>
+              <p className="text-foreground/70 mb-8 max-w-md mx-auto">
+                Start your first drug discovery simulation to discover novel compounds for your target disease.
               </p>
               <Link href="/simulator">
-                <Button className="bg-blue-600 hover:bg-blue-700">
-                  Create First Simulation
+                <Button size="lg" className="bg-gradient-to-r from-primary to-accent hover:opacity-90">
+                  <Plus className="mr-2 w-5 h-5" />
+                  Create Your First Simulation
                 </Button>
               </Link>
-            </Card>
+            </div>
           ) : (
-            <div className="grid gap-6">
+            <div className="grid gap-4">
               {simulations.map((sim) => (
-                <Card key={sim.id} className="p-6 hover:shadow-lg transition-shadow">
-                  <div className="flex justify-between items-start">
-                    <div className="flex-1">
-                      <h4 className="text-lg font-semibold text-gray-900 mb-2">
+                <div key={sim.id} className="group rounded-lg border border-border bg-card hover:border-primary/50 hover:bg-primary/5 transition-all p-6">
+                  <div className="flex justify-between items-start gap-4">
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-lg font-semibold text-foreground mb-2 truncate">
                         {sim.title}
-                      </h4>
+                      </h3>
                       {sim.description && (
-                        <p className="text-gray-600 mb-3">{sim.description}</p>
+                        <p className="text-foreground/70 mb-4 line-clamp-2">{sim.description}</p>
                       )}
-                      <div className="flex gap-6 text-sm text-gray-500">
-                        <div>
-                          <span className="font-medium">Disease:</span> {sim.target_disease}
+                      <div className="flex flex-wrap gap-4 text-sm text-foreground/60">
+                        <div className="flex items-center gap-2">
+                          <Target className="w-4 h-4 text-primary" />
+                          <span>{sim.target_disease}</span>
                         </div>
                         {sim.biological_target && (
-                          <div>
-                            <span className="font-medium">Target:</span> {sim.biological_target}
+                          <div className="flex items-center gap-2">
+                            <Beaker className="w-4 h-4 text-accent" />
+                            <span>{sim.biological_target}</span>
                           </div>
                         )}
-                        <div>
-                          <span className="font-medium">Created:</span>{' '}
-                          {new Date(sim.created_at).toLocaleDateString()}
+                        <div className="flex items-center gap-2">
+                          <Clock className="w-4 h-4 text-muted-foreground" />
+                          <span>{new Date(sim.created_at).toLocaleDateString()}</span>
                         </div>
                       </div>
                     </div>
-                    <div className="flex gap-3 ml-4">
+                    <div className="flex gap-2">
                       <Link href={`/results/${sim.id}`}>
-                        <Button variant="outline" size="sm">
-                          <ExternalLink size={16} />
+                        <Button variant="outline" size="sm" className="group-hover:border-primary/50">
+                          <ExternalLink className="w-4 h-4" />
                         </Button>
                       </Link>
                       <Button
                         variant="outline"
                         size="sm"
                         onClick={() => handleDelete(sim.id)}
-                        className="text-red-600 hover:text-red-700"
+                        className="text-destructive hover:text-destructive"
                       >
-                        <Trash2 size={16} />
+                        <Trash2 className="w-4 h-4" />
                       </Button>
                     </div>
                   </div>
-                </Card>
+                </div>
               ))}
             </div>
           )}
