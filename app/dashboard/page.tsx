@@ -25,10 +25,10 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true)
   const [user, setUser] = useState<any>(null)
   const router = useRouter()
-  const supabase = createClient()
 
   useEffect(() => {
     const fetchUser = async () => {
+      const supabase = createClient()
       const { data: { user: currentUser } } = await supabase.auth.getUser()
       setUser(currentUser)
 
@@ -51,10 +51,11 @@ export default function DashboardPage() {
     }
 
     fetchUser()
-  }, [router, supabase])
+  }, [router])
 
   const handleDelete = async (id: string) => {
     if (confirm('Are you sure you want to delete this simulation?')) {
+      const supabase = createClient()
       const { error } = await supabase
         .from('simulations')
         .delete()

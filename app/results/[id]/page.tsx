@@ -57,11 +57,10 @@ export default function ResultsPage() {
   const [compounds, setCompounds] = useState<Compound[]>([])
   const [selectedCompound, setSelectedCompound] = useState<Compound | null>(null)
   const [loading, setLoading] = useState(true)
-  const supabase = createClient()
 
   useEffect(() => {
     const fetchData = async () => {
-      // Fetch simulation
+      const supabase = createClient()
       const { data: simData, error: simError } = await supabase
         .from('simulations')
         .select('*')
@@ -92,7 +91,7 @@ export default function ResultsPage() {
     if (simulationId) {
       fetchData()
     }
-  }, [simulationId, supabase])
+  }, [simulationId])
 
   const downloadResults = () => {
     if (!simulation || compounds.length === 0) return

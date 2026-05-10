@@ -38,10 +38,10 @@ export default function SimulatorPage() {
   const [simulationId, setSimulationId] = useState<string>('')
   const [error, setError] = useState('')
   const router = useRouter()
-  const supabase = createClient()
 
   useEffect(() => {
     const fetchUser = async () => {
+      const supabase = createClient()
       const { data: { user: currentUser } } = await supabase.auth.getUser()
       setUser(currentUser)
 
@@ -51,7 +51,7 @@ export default function SimulatorPage() {
     }
 
     fetchUser()
-  }, [router, supabase])
+  }, [router])
 
   const runSimulation = async () => {
     setError('')
@@ -63,6 +63,7 @@ export default function SimulatorPage() {
     setLoading(true)
 
     try {
+      const supabase = createClient()
       // Create simulation record
       const { data: simData, error: simError } = await supabase
         .from('simulations')
