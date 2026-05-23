@@ -36,7 +36,10 @@ export default function Page() {
     }
 
     try {
-      const { error } = await supabase.auth.signUp({
+      console.log('[v0] Starting sign-up with email:', email)
+      console.log('[v0] Supabase URL:', process.env.NEXT_PUBLIC_SUPABASE_URL)
+      
+      const { error, data } = await supabase.auth.signUp({
         email,
         password,
         options: {
@@ -45,10 +48,18 @@ export default function Page() {
             `${window.location.origin}/auth/callback`,
         },
       })
-      if (error) throw error
+      
+      if (error) {
+        console.error('[v0] Supabase error:', error)
+        throw error
+      }
+      
+      console.log('[v0] Sign-up successful:', data)
       router.push('/auth/sign-up-success')
     } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : 'An error occurred')
+      console.error('[v0] Sign-up error:', error)
+      const errorMessage = error instanceof Error ? error.message : 'Failed to create account. Please check your email and password and try again.'
+      setError(errorMessage)
     } finally {
       setIsLoading(false)
     }
@@ -101,7 +112,11 @@ export default function Page() {
                       onChange={(e) => setRepeatPassword(e.target.value)}
                     />
                   </div>
-                  {error && <p className="text-sm text-red-500">{error}</p>}
+                  {error && (
+                    <div className="rounded-md bg-destructive/10 p-3 border border-destructive/30">
+                      <p className="text-sm text-destructive font-medium">{error}</p>
+                    </div>
+                  )}
                   <Button type="submit" className="w-full" disabled={isLoading}>
                     {isLoading ? 'Creating an account...' : 'Sign up'}
                   </Button>

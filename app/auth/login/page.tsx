@@ -29,19 +29,24 @@ export default function Page() {
     setError(null)
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({
+      console.log('[v0] Starting login with email:', email)
+      
+      const { error, data } = await supabase.auth.signInWithPassword({
         email,
         password,
-        options: {
-          emailRedirectTo:
-            process.env.NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL ??
-            `${window.location.origin}/auth/callback`,
-        },
       })
-      if (error) throw error
-      router.push('/protected')
+      
+      if (error) {
+        console.error('[v0] Login error:', error)
+        throw error
+      }
+      
+      console.log('[v0] Login successful:', data)
+      router.push('/dashboard')
     } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : 'An error occurred')
+      console.error('[v0] Login catch error:', error)
+      const errorMessage = error instanceof Error ? error.message : 'Failed to login. Please check your credentials and try again.'
+      setError(errorMessage)
     } finally {
       setIsLoading(false)
     }
@@ -82,7 +87,11 @@ export default function Page() {
                       onChange={(e) => setPassword(e.target.value)}
                     />
                   </div>
-                  {error && <p className="text-sm text-red-500">{error}</p>}
+                  {error && (
+                    <div className="rounded-md bg-destructive/10 p-3 border border-destructive/30">
+                      <p className="text-sm text-destructive font-medium">{error}</p>
+                    </div>
+                  )}
                   <Button type="submit" className="w-full" disabled={isLoading}>
                     {isLoading ? 'Logging in...' : 'Login'}
                   </Button>
