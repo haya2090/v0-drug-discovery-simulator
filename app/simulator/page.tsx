@@ -9,6 +9,9 @@ import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { toast } from 'sonner'
 import MoleculeViewer from '@/components/MoleculeViewer'
+import ExtremophileDatabase from '@/components/ExtremophileDatabase'
+import HumanizationPipeline from '@/components/HumanizationPipeline'
+import ClinicalApplications from '@/components/ClinicalApplications'
 import {
   PageTransition,
   StaggerContainer,
@@ -29,6 +32,7 @@ import {
   Sparkles,
   Target,
   Zap,
+  Dna as DNAIcon,
 } from 'lucide-react'
 
 export const dynamic = 'force-dynamic'
@@ -53,6 +57,7 @@ const DISEASES = ['Cancer', 'Diabetes', 'Alzheimer\'s', 'COVID-19', 'HIV', 'Hype
 const TARGETS = ['EGFR', 'mTOR', 'TP53', 'KRAS', 'BRCA1', 'NF-κB', 'HER2', 'PCSK9']
 
 export default function SimulatorPage() {
+  const [mode, setMode] = useState<'standard' | 'extremophile'>('standard')
   const [step, setStep] = useState(1)
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
@@ -219,11 +224,41 @@ export default function SimulatorPage() {
         </motion.nav>
 
         <main className="pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="mb-8"
-          >
+          {/* Mode Selector */}
+          <div className="mb-8 flex gap-3">
+            <Button
+              onClick={() => { setMode('standard'); setStep(1) }}
+              className={`flex items-center gap-2 ${mode === 'standard' ? 'bg-gradient-to-r from-primary to-accent' : 'bg-muted text-foreground/70 hover:text-foreground'}`}
+            >
+              <Beaker className="w-4 h-4" />
+              Standard Mode
+            </Button>
+            <Button
+              onClick={() => { setMode('extremophile'); setStep(1) }}
+              className={`flex items-center gap-2 ${mode === 'extremophile' ? 'bg-gradient-to-r from-primary to-accent' : 'bg-muted text-foreground/70 hover:text-foreground'}`}
+            >
+              <DNAIcon className="w-4 h-4" />
+              Extremophile Engine
+            </Button>
+          </div>
+
+          {/* Extremophile Mode */}
+          {mode === 'extremophile' && (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }} className="space-y-12 mb-12">
+              <ExtremophileDatabase />
+              <HumanizationPipeline />
+              <ClinicalApplications />
+            </motion.div>
+          )}
+
+          {/* Standard Mode */}
+          {mode === 'standard' && (
+            <>
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mb-8"
+            >
             <div className="flex items-center justify-between mb-6">
               {[1, 2, 3].map((s, idx) => (
                 <div key={s} className="flex items-center">
@@ -601,6 +636,8 @@ export default function SimulatorPage() {
               </motion.div>
             )}
           </AnimatePresence>
+            </>
+          )}
         </main>
       </div>
     </PageTransition>
