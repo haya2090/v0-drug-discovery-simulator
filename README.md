@@ -1,171 +1,259 @@
-# AI-Based Drug Discovery Simulator
+# 🧬 AI-Based Drug Discovery Simulator
 
-An advanced AI-powered web application for molecular drug discovery, enabling researchers to generate novel drug candidates, predict molecular properties, and visualize 3D structures in real-time.
+An AI-powered web application for exploring molecular drug discovery. Generate candidate molecular structures using Groq AI, explore predicted molecular properties, and visualize compounds through interactive 2D and 3D molecular viewers.
 
-## Features
+The platform combines Generative AI, modern web technologies, and molecular visualization to demonstrate how AI can support early-stage drug discovery research.
 
-### 🧪 Core Features
-- **AI-Powered Drug Generation**: Uses Groq LLM to generate novel SMILES structures for target diseases
-- **Molecular Property Prediction**: Predicts binding affinity, solubility, logP, ADME scores, toxicity, and drug-likeness
-- **2D/3D Visualization**: Interactive molecule viewer with both 2D chemical structures and 3D interactive models
-- **Advanced Analysis**: Comprehensive molecular property calculations and predictions
-- **Results Dashboard**: Beautiful charts and visualizations of discovered compounds
-- **Data Persistence**: Secure storage of simulations and results in Supabase
+> **Scientific disclaimer:** Generated molecular structures and predicted properties are computational outputs, not experimentally validated findings. They do not establish a compound's safety, effectiveness, or suitability for medical use.
 
-### 🔐 Authentication & Security
-- Email/password authentication with Supabase Auth
-- Row-level security (RLS) for user data isolation
-- Encrypted password storage
-- Secure session management
+## ✨ Features
 
-### 📊 Analytics
-- Binding affinity distribution charts
-- Molecular weight vs. solubility scatter plots
-- Drug-likeness ranking visualizations
-- CSV export functionality
+### 🧪 AI-Powered Drug Generation
+- Uses Groq LLM to generate candidate molecular structures in SMILES format.
+- Accepts a target disease and optional biological target.
+- Generates multiple candidate compounds for exploration.
 
-## Tech Stack
+### 🔬 Molecular Property Prediction
+Explore predicted molecular properties, including:
+- Binding affinity
+- Solubility
+- LogP (lipophilicity)
+- Molecular weight
+- Hydrogen bond donors and acceptors
+- Rotatable bonds
+- ADME score
+- Toxicity score
+- Drug-likeness score
+
+*Prediction accuracy depends on the underlying implementation and models. LLM-generated estimates should not be treated as validated scientific measurements.*
+
+### 🧬 Interactive Molecular Visualization
+- 2D chemical structure visualization.
+- Interactive 3D molecular models.
+- Explore molecular structures from different angles.
+- Switch between 2D and 3D views.
+
+### 📊 Analytics Dashboard
+- Binding affinity distribution charts.
+- Molecular weight versus solubility comparisons.
+- Drug-likeness ranking visualizations.
+- CSV export of simulation results.
+
+### 🔐 Authentication and Data Management
+- Email/password authentication using Supabase Auth.
+- User-specific simulation history.
+- Row-Level Security (RLS) for data isolation.
+- Secure session management.
+- Persistent storage of simulations and generated compounds.
+
+## 🛠️ Technology Stack
 
 ### Frontend
-- **Next.js 16** with App Router
-- **React 19** for UI components
-- **TypeScript** for type safety
-- **Tailwind CSS** for styling
-- **shadcn/ui** for component library
-- **Recharts** for data visualization
-- **React Three Fiber** for 3D visualization
-- **Lucide** for icons
+| Technology | Purpose |
+|---|---|
+| Next.js 16 | React application framework |
+| React 19 | User interface |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling |
+| shadcn/ui | UI components |
+| Recharts | Data visualization |
+| React Three Fiber | 3D molecular visualization |
+| Lucide | Icons |
 
 ### Backend
-- **Next.js API Routes** for serverless functions
-- **Groq AI** for molecular generation and prediction
-- **Supabase** for authentication and database
+| Technology | Purpose |
+|---|---|
+| Next.js API Routes | Server-side API functionality |
+| Groq AI | AI-powered molecular generation |
+| Supabase Auth | User authentication |
+| Supabase | Database and persistence |
 
 ### Database
-- **PostgreSQL** (Supabase) for data storage
-- Row-level security policies for data protection
+- PostgreSQL
+- Supabase Row-Level Security
+- User-specific simulation and compound records
 
-## Project Structure
+## 📁 Project Structure
 
-```
-/app
-  /auth                    # Authentication pages
-    /login
-    /sign-up
-    /callback
-    /error
-  /dashboard               # User dashboard
-  /simulator               # Drug discovery simulator
-  /results/[id]           # Results visualization
-  /api
-    /generate-compounds    # AI compound generation API
-  page.tsx               # Landing page
-  layout.tsx             # Root layout
-
-/components
-  /ui                     # shadcn/ui components
-  MoleculeViewer.tsx     # 2D/3D molecule viewer
-  MoleculeVisualizer3D.tsx # 3D visualization with Three.js
-
-/lib
-  /supabase
-    client.ts            # Browser client
-    server.ts            # Server client
-    proxy.ts             # Session management
-
-middleware.ts            # Auth middleware
-```
-
-## Environment Variables
-
-Create a `.env.local` file with the following variables (automatically set when you connect Supabase and Groq):
-
-```env
-# Supabase
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
-
-# Groq AI
-GROQ_API_KEY=your_groq_api_key
+```text
+drug-discovery-simulator/
+│
+├── app/
+│   ├── auth/
+│   │   ├── login/
+│   │   ├── sign-up/
+│   │   ├── callback/
+│   │   └── error/
+│   │
+│   ├── dashboard/
+│   ├── simulator/
+│   ├── results/
+│   │   └── [id]/
+│   │
+│   ├── api/
+│   │   └── generate-compounds/
+│   │
+│   ├── page.tsx
+│   └── layout.tsx
+│
+├── components/
+│   ├── ui/
+│   ├── MoleculeViewer.tsx
+│   └── MoleculeVisualizer3D.tsx
+│
+├── lib/
+│   └── supabase/
+│       ├── client.ts
+│       ├── server.ts
+│       └── proxy.ts
+│
+├── middleware.ts
+├── package.json
+└── README.md
 ```
 
-## Getting Started
+*The structure above is based on the documented project layout.*
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js
+- pnpm
+- Git
+- A Supabase account
+- A Groq API key
 
 ### 1. Clone the Repository
+
 ```bash
-git clone <repository-url>
+git clone https://github.com/haya2090/drug-discovery-simulator.git
 cd drug-discovery-simulator
 ```
 
 ### 2. Install Dependencies
+
 ```bash
 pnpm install
 ```
 
-### 3. Set Up Environment Variables
-- Connect your Supabase and Groq integrations in the v0 settings
-- The environment variables will be automatically configured
+### 3. Configure Environment Variables
+
+Create a `.env.local` file in the project root:
+
+```env
+# Supabase Configuration
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+
+# Groq AI Configuration
+GROQ_API_KEY=your_groq_api_key
+```
+
+Obtain your Supabase credentials from your Supabase project settings and your Groq API key from the Groq developer platform.
+
+**Security:** Never commit `.env.local` or expose your Groq API key in client-side code or public repositories.
 
 ### 4. Run the Development Server
+
 ```bash
 pnpm dev
 ```
 
-The application will be available at `http://localhost:3000`
+Open your browser and visit:
 
-### 5. Create Your First Simulation
-- Sign up for an account
-- Navigate to "Start New Simulation"
-- Specify a target disease and biological target
-- Click "Run Simulation" to generate drug candidates
-- View the results with interactive 2D/3D visualizations
+```text
+http://localhost:3000
+```
 
-## How It Works
+## 🚀 How to Use
 
-### Drug Generation Process
-1. **Input**: Disease name and optional biological target
-2. **AI Processing**: Groq LLM generates valid SMILES structures optimized for the target
-3. **Property Prediction**: AI predicts 10+ molecular properties for each candidate
-4. **Storage**: Compounds are saved to Supabase
-5. **Visualization**: Results displayed with charts and 3D structure viewer
+1. Create an account using email and password.
+2. Log in to access your dashboard.
+3. Select **Start New Simulation**.
+4. Enter a target disease and optional biological target.
+5. Choose the number of candidate compounds.
+6. Run the simulation.
+7. Explore generated molecular structures.
+8. View predicted properties and analytics.
+9. Switch between 2D and 3D molecular visualizations.
+10. Export results as CSV.
 
-### Molecular Properties Calculated
-- **Binding Affinity**: Predicted interaction strength (kcal/mol)
-- **Solubility**: Water solubility (log mol/L)
-- **LogP**: Lipophilicity/partition coefficient
-- **Molecular Weight**: Total mass (g/mol)
-- **H-Bond Donors/Acceptors**: Count for Lipinski compliance
-- **Rotatable Bonds**: Flexibility indicator
-- **ADME Score**: Absorption, distribution, metabolism, excretion (0-10)
-- **Toxicity Score**: Predicted toxicity (lower is better)
-- **Drug-Likeness**: Overall drug potential (0-10)
+## 🔄 How It Works
 
-## Database Schema
+```text
+User Input
+    ↓
+Disease and Biological Target
+    ↓
+Groq AI Processing
+    ↓
+Candidate SMILES Generation
+    ↓
+Molecular Property Prediction
+    ↓
+Supabase Database Storage
+    ↓
+Results Dashboard
+    ↓
+2D / 3D Molecular Visualization
+```
 
-### simulations
-- `id` (UUID): Primary key
-- `user_id` (UUID): Owner user
-- `title` (TEXT): Simulation name
-- `description` (TEXT): Research notes
-- `target_disease` (TEXT): Disease target
-- `biological_target` (TEXT): Protein/enzyme target
-- `created_at` (TIMESTAMP): Creation date
-- `updated_at` (TIMESTAMP): Last update
+### Molecular Properties
 
-### discovered_compounds
-- `id` (UUID): Primary key
-- `simulation_id` (UUID): Parent simulation
-- `smiles` (TEXT): Chemical structure notation
-- `name` (TEXT): Compound name
-- `binding_affinity` to `drug_likeness` (FLOAT): 10 molecular properties
-- `created_at` (TIMESTAMP): Generation date
+| Property | Description |
+|---|---|
+| Binding Affinity | Predicted interaction strength |
+| Solubility | Estimated water solubility |
+| LogP | Lipophilicity indicator |
+| Molecular Weight | Molecular mass |
+| H-Bond Donors | Hydrogen bond donor count |
+| H-Bond Acceptors | Hydrogen bond acceptor count |
+| Rotatable Bonds | Molecular flexibility indicator |
+| ADME | Absorption, distribution, metabolism and excretion estimates |
+| Toxicity | Predicted toxicity indicator |
+| Drug-Likeness | Estimated drug-like characteristics |
 
-## API Endpoints
+**Important:** These values are predictions and require appropriate computational and experimental validation before scientific or clinical interpretation.
 
-### POST /api/generate-compounds
-Generates drug candidates for a given disease target.
+## 🗄️ Database Schema
 
-**Request:**
+### Simulations
+
+| Field | Type | Description |
+|---|---|---|
+| id | UUID | Primary key |
+| user_id | UUID | Simulation owner |
+| title | TEXT | Simulation name |
+| description | TEXT | Research notes |
+| target_disease | TEXT | Disease target |
+| biological_target | TEXT | Protein or enzyme target |
+| created_at | TIMESTAMP | Creation date |
+| updated_at | TIMESTAMP | Last update |
+
+### Discovered Compounds
+
+| Field | Type | Description |
+|---|---|---|
+| id | UUID | Primary key |
+| simulation_id | UUID | Parent simulation |
+| smiles | TEXT | Molecular structure notation |
+| name | TEXT | Compound name |
+| molecular properties | FLOAT | Stored property values |
+| created_at | TIMESTAMP | Generation date |
+
+## 🔌 API Endpoint
+
+### Generate Compounds
+
+`POST /api/generate-compounds`
+
+Generates candidate compounds based on the supplied disease and biological target.
+
+**Example request:**
+
 ```json
 {
   "targetDisease": "Cancer",
@@ -175,104 +263,122 @@ Generates drug candidates for a given disease target.
 }
 ```
 
-**Response:**
+**Example response:**
+
 ```json
 {
   "success": true,
   "compounds": [
     {
       "smiles": "CC(=O)Oc1ccccc1C(=O)O",
-      "name": "Novel Compound 1",
+      "name": "Candidate Compound 1",
       "binding_affinity": -8.5,
       "solubility": -2.1,
-      "logp": 1.2,
-      ...
+      "logp": 1.2
     }
   ],
-  "count": 5
+  "count": 1
 }
 ```
 
-## Testing
+*Illustrative response only. Actual response fields and values depend on the API implementation.*
 
-### Manual Testing Checklist
-- [ ] Sign up and create account
-- [ ] Login with email/password
-- [ ] Create simulation with disease and target
-- [ ] Generate 5 compounds
-- [ ] View compound details
-- [ ] Switch between 2D and 3D views
-- [ ] Check all property values
-- [ ] View charts on results page
-- [ ] Download CSV export
-- [ ] Delete simulation
-- [ ] Logout
+## 🔒 Security Features
 
-## Performance Optimizations
+- Supabase authentication.
+- Row-Level Security for user data isolation.
+- Secure server-side API key handling.
+- Session management.
+- Server-side input validation.
+- Parameterized database queries.
 
-- **Memoized Components**: React.memo for expensive renders
-- **SWR Caching**: Client-side data caching with automatic revalidation
-- **Database Indexes**: Optimized queries on user_id and simulation_id
-- **Code Splitting**: Automatic Next.js route-based splitting
-- **Image Optimization**: Next.js Image component for assets
+## 🧪 Testing Checklist
 
-## Security Features
+- [ ] Create a new account.
+- [ ] Log in successfully.
+- [ ] Create a simulation.
+- [ ] Enter a disease and biological target.
+- [ ] Generate candidate compounds.
+- [ ] View compound details.
+- [ ] Switch between 2D and 3D views.
+- [ ] Review molecular property predictions.
+- [ ] Explore analytics charts.
+- [ ] Download CSV results.
+- [ ] Delete a simulation.
+- [ ] Log out successfully.
 
-- **RLS Policies**: Users can only access their own data
-- **HTTPS Only**: All communications encrypted
-- **Session Management**: Secure HTTP-only cookies
-- **Input Validation**: All API inputs validated
-- **SQL Injection Prevention**: Parameterized queries via Supabase
+## ⚡ Performance Optimizations
 
-## Future Enhancements
+The project documentation includes the following optimization approaches:
 
-- [ ] Multi-objective optimization for compound discovery
-- [ ] Integration with protein structure databases (PDB)
-- [ ] Real-time collaboration features
-- [ ] Advanced QSAR modeling
-- [ ] Machine learning model training
-- [ ] Batch processing for high-throughput screening
-- [ ] Integration with experimental lab systems
-- [ ] Advanced molecular dynamics simulation
-- [ ] Patent database integration
-- [ ] Literature mining and knowledge graphs
+- React memoization for expensive components.
+- SWR caching and automatic revalidation.
+- Database indexes for frequently queried fields.
+- Next.js route-based code splitting.
+- Next.js image optimization.
 
-## Troubleshooting
+## 🔮 Future Enhancements
+
+- Multi-objective molecular optimization.
+- Integration with Protein Data Bank (PDB).
+- Advanced QSAR modeling.
+- Machine learning-based property prediction.
+- High-throughput virtual screening.
+- Molecular dynamics simulation.
+- Scientific literature mining.
+- Patent database integration.
+- Real-time research collaboration.
+- Integration with experimental laboratory workflows.
+
+## 🛠️ Troubleshooting
 
 ### Missing Environment Variables
-If you see "URL and API key are required" errors:
-1. Check that Supabase and Groq are connected in v0 settings
-2. Verify environment variables are set in the Vars section
-3. Restart the dev server: `pnpm dev`
+
+If you encounter Supabase URL or API key errors:
+
+1. Verify your Supabase project credentials.
+2. Check the `.env.local` file.
+3. Confirm that the variables use the correct names.
+4. Restart the development server.
 
 ### Compounds Not Generating
-If the AI generation fails:
-1. Check that `GROQ_API_KEY` is set correctly
-2. Verify Groq API quota is available
-3. Try with simpler disease names
-4. Check server logs for detailed error messages
+
+1. Verify your Groq API key.
+2. Check API availability and usage limits.
+3. Review the server logs.
+4. Try a simpler input to isolate the issue.
 
 ### 3D Visualization Not Working
-- Ensure WebGL is enabled in your browser
-- Try a different browser (Chrome/Firefox work best)
-- Check browser console for Three.js errors
 
-## Contributing
+1. Ensure WebGL is enabled.
+2. Try an updated version of Chrome or Firefox.
+3. Check the browser console for rendering errors.
 
-Contributions are welcome! Please follow these steps:
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
+## 🤝 Contributing
 
-## License
+Contributions and suggestions are welcome.
 
-MIT License - see LICENSE file for details
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Test your implementation.
+5. Submit a pull request.
 
-## Support
+## 📄 License
 
-For issues, questions, or feature requests, please open an issue on GitHub or contact the development team.
+This project is distributed under the MIT License. See the `LICENSE` file for details.
+
+## 🌐 Live Demo
+
+[AI-Based Drug Discovery Simulator](https://v0-drug-discovery-simulator.vercel.app/)
+
+## 👩‍💻 Developer
+
+**Shainaz Khan**
+
+- GitHub: [@haya2090](https://github.com/haya2090)
+- Project: [AI-Based Drug Discovery Simulator](https://github.com/haya2090/drug-discovery-simulator)
 
 ---
 
-Built with ❤️ for advancing pharmaceutical research
+*Built with ❤️ to explore the possibilities of AI in molecular research and drug discovery.*
